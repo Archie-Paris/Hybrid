@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Контакты — Service Catalog</title>
+<style>
+  body {
+  margin:0;
+  font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial;
+  background:#e8bf83; 
+  color:var(--ink);
+  position:relative;
+  overflow-x:hidden;
+}
+  .splash {
+  position:fixed;
+  left:0; right:0; bottom:0;
+  height:140px;
+  background:linear-gradient(180deg, rgba(246,177,0,0) 0%, rgba(246,177,0,.9) 100%);
+  z-index:-1;
+}
+
+:root{
+  --bg:#091218; --accent:#f6b100; --accent-2:#ffd166;
+  --ink:#eaf2f7; --muted:#8ea2b3; --line:rgba(255,255,255,.08);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial;background:var(--bg);color:var(--ink);}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+
+.top{max-width:1100px;margin:18px auto 10px;padding:0 18px;display:flex;align-items:center;gap:14px;}
+.logo{display:inline-flex;align-items:center;gap:8px;font-weight:900;background:var(--accent);color:#14110a;padding:10px 14px;border-radius:14px 14px 14px 4px;box-shadow:0 2px 0 rgba(0,0,0,.25);}
+.search{margin-left:auto;display:flex;align-items:center;gap:10px;background:#f3f7fb;border:1px solid #d4dde6;border-radius:999px;padding:10px 14px;width:min(520px,70%);color:#223142;box-shadow:0 4px 16px rgba(0,0,0,.08) inset;}
+.search input{flex:1;border:0;outline:0;background:transparent;color:#1f2b36;padding:4px 2px;}
+
+.btn{border:none;border-radius:14px;font-weight:800;cursor:pointer;}
+.btn.primary{background:linear-gradient(180deg,var(--accent-2),var(--accent));color:#14110a;padding:12px 18px;box-shadow:0 3px 0 #d89b00,0 8px 16px rgba(0,0,0,.25);transition:all .2s;}
+.btn.primary:hover{transform:translateY(-1px);box-shadow:0 5px 0 #d89b00,0 12px 18px rgba(0,0,0,.3);}
+
+.nav-wrap{max-width:1100px;margin:10px auto 0;padding:0 18px;}
+.nav{background:var(--accent);border-radius:12px;box-shadow:0 6px 22px rgba(0,0,0,.25);}
+.nav ul{margin:0;padding:10px 16px;display:flex;gap:28px;list-style:none;align-items:center;justify-content:center;flex-wrap:wrap;}
+.nav a{color:#0b0b0b;font-weight:800}
+
+.stage{max-width:1100px;margin:18px auto 60px;padding:0 18px;}
+.hero{background:#e8bf83;color:#0f1720;border-radius:24px;padding:28px;border:2px solid rgba(0,0,0,.12);box-shadow:0 20px 60px rgba(0,0,0,.4);}
+.hero h1{margin:0 0 12px}
+
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+
+.card{
+  background:#141d26;
+  color:#f5f7fa;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:18px;
+  padding:18px 18px 20px;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+.card h3{margin:0 0 12px;color:#ffd166}
+.card p{margin:8px 0}
+.card b{color:#ffffff}
+.card a{color:#ffd166}
+
+.map{
+  width:100%;height:260px;border:0;border-radius:14px;
+  box-shadow:0 6px 18px rgba(0,0,0,.25);
+}
+
+.form{display:grid;gap:14px}
+.field{display:grid;gap:8px}
+.field label{font-weight:700;font-size:14px;color:#eaf2f7}
+.input{
+  display:flex;align-items:center;gap:10px;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:14px;padding:12px 14px;background:#0f1b25;color:#eaf2f7;
+}
+.input:focus-within{border-color:#ffd166;box-shadow:0 0 0 4px rgba(255,209,102,.28)}
+.input input,.input textarea{
+  border:0;outline:0;background:transparent;font-size:16px;flex:1;color:#eaf2f7;
+}
+.input textarea{min-height:110px;resize:vertical}
+.hint{color:#8ea2b3;font-size:13px}
+</style>
+<script src="hybrid.js" defer></script>
+<style>
+/* Hybrid switcher bar (optional) */
+.hybrid-switcher{position:fixed;z-index:9999;right:12px;bottom:12px;background:rgba(11,23,31,.85);backdrop-filter:saturate(140%) blur(6px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px 10px;display:flex;gap:8px;align-items:center}
+.hybrid-switcher a{font:600 12px/1 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#ffd166;text-decoration:none;padding:6px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.1)}
+.hybrid-switcher a:hover{background:rgba(255,255,255,.06)}
+@media print { .hybrid-switcher{display:none} }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html">Service Catalog</a>
+  <label class="search" aria-label="Поиск по сайту">
+    🔎 <input type="search" placeholder="Найти услугу…">
+  </label>
+  <div id="authArea"></div>
+</header>
+<div class="nav-wrap">
+  <nav class="nav" aria-label="Основная навигация">
+    <ul>
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="cost.html">Услуги</a></li>
+      <li><a href="about.html">О нас</a></li>
+      <li><a href="contacts.html">Контакты</a></li>
+      <li><a href="payment.html">Оплата</a></li>
+    </ul>
+  </nav>
+</div>
+
+<main class="stage">
+  <section class="hero">
+    <h1>Контакты</h1>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Адрес и связь</h3>
+        <p><b>Адрес:</b> г. Минск, ул. Примерная, 10</p>
+        <p><b>Тел.:</b> <a href="tel:+375290000000">+375&nbsp;(29)&nbsp;000-00-00</a></p>
+        <p><b>Email:</b> <a href="mailto:info@cleanmotors.by">info@cleanmotors.by</a></p>
+        <p><b>График:</b> Пн-Сб 9:00–20:00</p>
+
+        <iframe class="map" title="map"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=27.55%2C53.89%2C27.57%2C53.91&amp;layer=mapnik">
+        </iframe>
+        <p class="hint">Если не дозвонились — напишите на email, ответим в течение дня.</p>
+      </div>
+
+      <div class="card">
+        <h3>Обратная связь</h3>
+        <form id="contactForm" class="form" autocomplete="on">
+          <div class="field">
+            <label for="c_name">Имя</label>
+            <div class="input"><input id="c_name" name="name" placeholder="Ваше имя" required></div>
+          </div>
+          <div class="field">
+            <label for="c_email">Email</label>
+            <div class="input"><input id="c_email" name="email" type="email" placeholder="you@example.com" required></div>
+          </div>
+          <div class="field">
+            <label for="c_msg">Сообщение</label>
+            <div class="input"><textarea id="c_msg" name="message" placeholder="Кратко опишите вопрос" required></textarea></div>
+          </div>
+          <button class="btn primary" type="submit">Отправить</button>
+          <div id="c_ok" class="hint" style="display:none">Спасибо! Мы свяжемся с вами в ближайшее время.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+
+function isAuthed(){ return !!localStorage.getItem('sessionUserEmail'); }
+function getUsers(){ return JSON.parse(localStorage.getItem('users')||'[]'); }
+function getSessionEmail(){ return localStorage.getItem('sessionUserEmail'); }
+function logout(){ localStorage.removeItem('sessionUserEmail'); window.location.href='login.html'; }
+(function mountAuth(){
+  const box=document.getElementById('authArea'); if(!box) return;
+  if(isAuthed()){
+    const name=(getUsers().find(u=>u.email===getSessionEmail())||{}).name||'Профиль';
+    box.innerHTML='<a class="btn" style="background:#fff;color:#0b0b0b;border:1px solid #d4dde6" href="profile.html">'+name+'</a> <button class="btn" id="logOutBtn">Выйти</button>';
+    const b=document.getElementById('logOutBtn'); if(b) b.addEventListener('click', logout);
+  }else{
+    box.innerHTML='<a class="btn" style="background:#fff;color:#0b0b0b;border:1px solid #d4dde6" href="login.html">Войти</a> <a class="btn primary" href="register.html">Регистрация</a>';
+  }
+})();
+
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const msg = {
+    name: document.getElementById('c_name').value.trim(),
+    email: document.getElementById('c_email').value.trim(),
+    text: document.getElementById('c_msg').value.trim(),
+    at: Date.now()
+  };
+  const box = JSON.parse(localStorage.getItem('feedback')||'[]'); box.push(msg);
+  localStorage.setItem('feedback', JSON.stringify(box));
+  document.getElementById('c_ok').style.display='block';
+  this.reset();
+});
+</script>
+<div class="splash" aria-hidden="true"></div>
+<div class="hybrid-switcher"><a href="#" data-switch="mobile">Мобильная версия</a></div>
+</body>
+</html>

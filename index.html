@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang='ru'>
+  <head>
+    <meta charset='utf-8'/>
+    <meta name='viewport' content='width=device-width, initial-scale=1'/>
+    <title>Главная — Service Catalog</title><style>
+:root{
+  --bg:#091218; --panel:#0b171f; --panel-2:#0e1c26;
+  --accent:#f6b100; --accent-2:#ffd166;
+  --ink:#eaf2f7; --muted:#8ea2b3; --line:rgba(255,255,255,.08);
+  --tile:#ffffff; --text:#0f1720;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0; font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial; background:var(--bg); color:var(--ink);}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline}
+
+.top{max-width:1100px; margin:18px auto 10px; padding:0 18px; display:flex; align-items:center; gap:14px;}
+.logo{display:inline-flex; align-items:center; gap:8px; font-weight:900; background:var(--accent); color:#14110a; padding:10px 14px; border-radius:14px 14px 14px 4px; box-shadow:0 2px 0 rgba(0,0,0,.25);}
+.search{margin-left:auto; display:flex; align-items:center; gap:10px; background:#f3f7fb; border:1px solid #d4dde6; border-radius:999px; padding:10px 14px; width:min(520px, 70%); color:#223142; box-shadow:0 4px 16px rgba(0,0,0,.08) inset;}
+.search input{flex:1; border:0; outline:0; background:transparent; color:#1f2b36; padding:4px 2px;}
+
+.btn{border:1px solid #2b3945; background:linear-gradient(180deg,#18242e,#0f1b25); color:#fff; padding:10px 16px; border-radius:999px; font-weight:800; cursor:pointer; box-shadow:0 2px 0 rgba(0,0,0,.35);}
+.btn.light{border:1px solid #d4dde6; background:#fff; color:#0b0b0b; box-shadow:0 2px 0 rgba(0,0,0,.08);}
+.btn.primary{background:linear-gradient(180deg,var(--accent-2),var(--accent)); color:#14110a; border-color:#3a2a00}
+
+.nav-wrap{max-width:1100px; margin:10px auto 0; padding:0 18px;}
+.nav{background:var(--accent); border-radius:12px; box-shadow:0 6px 22px rgba(0,0,0,.25);}
+.nav ul{margin:0; padding:10px 16px; display:flex; gap:28px; list-style:none; align-items:center; justify-content:center; flex-wrap:wrap;}
+.nav a{color:#0b0b0b; text-decoration:none; font-weight:800}
+.nav a:hover{text-decoration:underline}
+
+.stage{max-width:1100px; margin:18px auto 60px; padding:0 18px;}
+
+.card {
+  background: #141d26;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 18px;
+  color: #ffffff; 
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.card h3 {
+  color: #ffd166;
+  margin: 0 0 10px;
+}
+
+.quote {
+  background: #141d26;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 16px;
+  color: #ffffff;
+  font-style: italic;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+
+.hero{background:#e8bf83; color:#0f1720; border-radius:24px; padding:28px; border:2px solid rgba(0,0,0,.12); box-shadow:0 20px 60px rgba(0,0,0,.4);}
+.hero h1{margin:0 0 10px}
+.kpi{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:16px}
+.kpi .k{background:#fff; border:1px solid #e5e7eb; color:#0f1720; border-radius:14px; padding:16px; font-weight:800; text-align:center}
+
+.features{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:18px}
+.stepper{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; counter-reset:st}
+.step{background:#0b171f; border:1px solid var(--line); border-radius:18px; padding:16px; color:var(--ink); position:relative}
+.step:before{counter-increment:st; content:counter(st); position:absolute; top:-12px; left:-12px; width:32px; height:32px; border-radius:50%; display:grid; place-items:center; background:var(--accent); color:#14110a; font-weight:900}
+.testimonials{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:18px}
+.quote{background:#0b171f; border:1px solid var(--line); border-radius:18px; padding:16px; color:var(--ink)}
+
+.footer{max-width:1100px; margin:0 auto 24px; padding:0 18px; color:#8ea2b3; font-size:14px}
+.splash{position:fixed; left:0; right:0; bottom:0; height:140px; background:linear-gradient(180deg, rgba(246,177,0,0) 0%, rgba(246,177,0,.9) 100%); z-index:-1;}
+</style><script src="hybrid.js" defer></script>
+<style>
+/* Hybrid switcher bar (optional) */
+.hybrid-switcher{position:fixed;z-index:9999;right:12px;bottom:12px;background:rgba(11,23,31,.85);backdrop-filter:saturate(140%) blur(6px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px 10px;display:flex;gap:8px;align-items:center}
+.hybrid-switcher a{font:600 12px/1 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#ffd166;text-decoration:none;padding:6px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.1)}
+.hybrid-switcher a:hover{background:rgba(255,255,255,.06)}
+@media print { .hybrid-switcher{display:none} }
+</style>
+</head><body>
+<header class="top">
+  <a class="logo" href="index.html">Service Catalog</a>
+  <label class="search" aria-label="Поиск по сайту">
+    🔎 <input type="search" placeholder="Найти услугу…">
+  </label>
+  <div id="authArea"></div>
+</header>
+<div class="nav-wrap">
+  <nav class="nav" aria-label="Основная навигация">
+    <ul>
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="cost.html">Услуги</a></li>
+      <li><a href="about.html">О нас</a></li>
+      <li><a href="contacts.html">Контакты</a></li>
+      <li><a href="payment.html">Оплата</a></li>
+    </ul>
+  </nav>
+</div>
+<main class='stage'><section class='hero'><h1>CLEAN MOTORS — автосервис и детейлинг</h1><p>Обслужим ваш автомобиль без лишних слов: честная диагностика, быстрые сроки, гарантия на работы и запчасти.</p><p><a class='btn primary' href='cost.html'>Перейти к услугам</a></p><div class='kpi'><div class='k'>10+ лет на рынке</div><div class='k'>5 000+ клиентов</div><div class='k'>24 месяца гарантии</div><div class='k'>Онлайн‑запись</div></div><div class='features'><div class='card'><h3>Прозрачность</h3><p>Фото‑отчёты, согласование работ и запчастей, фиксированные цены до начала ремонта.</p></div><div class='card'><h3>Комфорт</h3><p>Комната ожидания, Wi‑Fi и кофе, рядом ТЦ и остановка.</p></div><div class='card'><h3>Качество</h3><p>Опытные мастера, сертифицированное оборудование, гарантия.</p></div></div><h2 style='margin-top:22px'>Как мы работаем</h2><div class='stepper'><div class='step'>Онлайн‑запись или звонок</div><div class='step'>Диагностика и смета</div><div class='step'>Ремонт/детейлинг</div><div class='step'>Выдача авто и гарантия</div></div><h2 style='margin-top:22px'>Отзывы</h2><div class='testimonials'><div class='quote'>«Быстро заменили колодки и масло. Честно показали старые детали. Рекомендую!» — Алексей</div><div class='quote'>«Полировка как зеркало, машина как новая. Спасибо команде!» — Елена</div><div class='quote'>«Никаких навязанных услуг, всё по делу и в срок.» — Дмитрий</div></div></section></main><div class='footer'>© 2025 CLEAN MOTORS</div><div class='splash' aria-hidden='true'></div><script>
+function isAuthed(){ return !!localStorage.getItem('sessionUserEmail'); }
+function getUsers(){ return JSON.parse(localStorage.getItem('users')||'[]'); }
+function getSessionEmail(){ return localStorage.getItem('sessionUserEmail'); }
+function setSession(email){ localStorage.setItem('sessionUserEmail', email); }
+function logout(){ localStorage.removeItem('sessionUserEmail'); window.location.href='login.html'; }
+function mountAuthArea(){
+  const box = document.getElementById('authArea');
+  if(!box) return;
+  if(isAuthed()){
+    const name = (getUsers().find(u=>u.email===getSessionEmail())||{}).name || 'Профиль';
+    box.innerHTML = '<a class="btn light" href="profile.html">'+name+'</a> <button class="btn" id="logOutBtn">Выйти</button>';
+    const b = document.getElementById('logOutBtn'); if(b) b.addEventListener('click', logout);
+  }else{
+    box.innerHTML = '<a class="btn light" href="login.html">Войти</a> <a class="btn primary" href="register.html">Регистрация</a>';
+  }
+}
+document.addEventListener('DOMContentLoaded', mountAuthArea);
+</script><div class="hybrid-switcher"><a href="#" data-switch="mobile">Мобильная версия</a></div>
+</body></html>

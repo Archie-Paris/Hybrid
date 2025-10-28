@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang='ru'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width, initial-scale=1'/><title>Услуги — Service Catalog</title><style>
+:root{
+  --bg:#091218; --panel:#0b171f; --panel-2:#0e1c26;
+  --accent:#f6b100; --accent-2:#ffd166;
+  --ink:#eaf2f7; --muted:#8ea2b3; --line:rgba(255,255,255,.08);
+  --tile:#ffffff; --text:#0f1720;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0; font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial; background:var(--bg); color:var(--ink);}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline}
+
+.top{max-width:1100px; margin:18px auto 10px; padding:0 18px; display:flex; align-items:center; gap:14px;}
+.logo{display:inline-flex; align-items:center; gap:8px; font-weight:900; background:var(--accent); color:#14110a; padding:10px 14px; border-radius:14px 14px 14px 4px; box-shadow:0 2px 0 rgba(0,0,0,.25);}
+.search{margin-left:auto; display:flex; align-items:center; gap:10px; background:#f3f7fb; border:1px solid #d4dde6; border-radius:999px; padding:10px 14px; width:min(520px, 70%); color:#223142; box-shadow:0 4px 16px rgba(0,0,0,.08) inset;}
+.search input{flex:1; border:0; outline:0; background:transparent; color:#1f2b36; padding:4px 2px;}
+
+.btn{border:1px solid #2b3945; background:linear-gradient(180deg,#18242e,#0f1b25); color:#fff; padding:10px 16px; border-radius:999px; font-weight:800; cursor:pointer; box-shadow:0 2px 0 rgba(0,0,0,.35);}
+.btn.light{border:1px solid #d4dde6; background:#fff; color:#0b0b0b; box-shadow:0 2px 0 rgba(0,0,0,.08);}
+.btn.primary{background:linear-gradient(180deg,var(--accent-2),var(--accent)); color:#14110a; border-color:#3a2a00}
+
+.nav-wrap{max-width:1100px; margin:10px auto 0; padding:0 18px;}
+.nav{background:var(--accent); border-radius:12px; box-shadow:0 6px 22px rgba(0,0,0,.25);}
+.nav ul{margin:0; padding:10px 16px; display:flex; gap:28px; list-style:none; align-items:center; justify-content:center; flex-wrap:wrap;}
+.nav a{color:#0b0b0b; text-decoration:none; font-weight:800}
+.nav a:hover{text-decoration:underline}
+
+.stage{max-width:1100px; margin:18px auto 60px; padding:0 18px;}
+
+.card{background:#0b171f; border:1px solid var(--line); border-radius:18px; padding:18px}
+.card h3{margin:0 0 10px}
+
+.hero{background:#e8bf83; color:#0f1720; border-radius:24px; padding:28px; border:2px solid rgba(0,0,0,.12); box-shadow:0 20px 60px rgba(0,0,0,.4);}
+.hero h1{margin:0 0 10px}
+.kpi{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:16px}
+.kpi .k{background:#fff; border:1px solid #e5e7eb; color:#0f1720; border-radius:14px; padding:16px; font-weight:800; text-align:center}
+
+.features{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:18px}
+.stepper{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; counter-reset:st}
+.step{background:#0b171f; border:1px solid var(--line); border-radius:18px; padding:16px; color:var(--ink); position:relative}
+.step:before{counter-increment:st; content:counter(st); position:absolute; top:-12px; left:-12px; width:32px; height:32px; border-radius:50%; display:grid; place-items:center; background:var(--accent); color:#14110a; font-weight:900}
+.testimonials{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:18px}
+.quote{background:#0b171f; border:1px solid var(--line); border-radius:18px; padding:16px; color:var(--ink)}
+
+.footer{max-width:1100px; margin:0 auto 24px; padding:0 18px; color:#8ea2b3; font-size:14px}
+.splash{position:fixed; left:0; right:0; bottom:0; height:140px; background:linear-gradient(180deg, rgba(246,177,0,0) 0%, rgba(246,177,0,.9) 100%); z-index:-1;}
+
+.board{background:#e8bf83; border:2px solid rgba(0,0,0,.12); border-radius:24px; padding:22px; position:relative; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.4); color:var(--text);}
+.tools{display:flex; gap:14px; align-items:center; justify-content:space-between; margin-bottom:18px;}
+.tools .search-in{flex:1; background:#fff; border:2px solid rgba(0,0,0,.12); border-radius:999px; padding:12px 16px; color:#24303a;}
+.grid{display:grid; gap:18px; grid-template-columns: repeat(3, 1fr);}
+.card{background:var(--tile); border:2px solid rgba(0,0,0,.12); border-radius:22px; box-shadow:0 10px 20px rgba(0,0,0,.08); overflow:hidden; display:flex; flex-direction:column;}
+.thumb{aspect-ratio:16/9; width:100%; object-fit:cover; display:block; background:#eee;}
+.card-body{padding:14px 14px 16px; display:flex; flex-direction:column; gap:8px}
+.title{font-weight:900; color:#0f1720}
+.meta{display:flex; align-items:center; gap:10px; color:#5b6b78; font-size:14px}
+.price{margin-left:auto; font-weight:900; color:#0f1720}
+.cta{display:flex; gap:10px; margin-top:4px}
+.cta .ghost{flex:1; padding:10px 12px; border-radius:12px; border:1px solid #d9e0e8; background:#fff; color:#0f1720; font-weight:800; cursor:pointer}
+.cta .primary{flex:1; padding:10px 12px; border-radius:12px; border:0; background:linear-gradient(180deg,var(--accent-2),var(--accent)); color:#14110a; font-weight:900; cursor:pointer}
+
+.cartbar{
+  position:fixed; right:18px; bottom:18px; z-index:50;
+  display:none; align-items:center; gap:12px;
+  background:#0b171f; color:#eaf2f7; border:1px solid rgba(255,255,255,.10);
+  border-radius:16px; padding:12px 14px; box-shadow:0 14px 40px rgba(0,0,0,.5)
+}
+.cartbar .sum{font-weight:900}
+.cartbar .count{opacity:.9}
+.cartbar .go{border:0; border-radius:12px; padding:10px 12px; font-weight:800; cursor:pointer;
+  background:linear-gradient(180deg,var(--accent-2),var(--accent)); color:#14110a}
+.cartbar .clear{background:transparent; border:0; color:#ffd166; cursor:pointer; font-weight:700}
+@media (max-width:640px){ .cartbar{left:18px; right:18px; justify-content:space-between} }
+
+@media (max-width:980px){ .grid{ grid-template-columns: repeat(2, 1fr);} }
+@media (max-width:640px){ .grid{ grid-template-columns: 1fr;} }
+</style><script src="hybrid.js" defer></script>
+<style>
+/* Hybrid switcher bar (optional) */
+.hybrid-switcher{position:fixed;z-index:9999;right:12px;bottom:12px;background:rgba(11,23,31,.85);backdrop-filter:saturate(140%) blur(6px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px 10px;display:flex;gap:8px;align-items:center}
+.hybrid-switcher a{font:600 12px/1 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#ffd166;text-decoration:none;padding:6px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.1)}
+.hybrid-switcher a:hover{background:rgba(255,255,255,.06)}
+@media print { .hybrid-switcher{display:none} }
+</style>
+</head><body>
+<header class="top">
+  <a class="logo" href="index.html">Service Catalog</a>
+  <label class="search" aria-label="Поиск по сайту">
+    🔎 <input type="search" placeholder="Найти услугу…">
+  </label>
+  <div id="authArea"></div>
+</header>
+<div class="nav-wrap">
+  <nav class="nav" aria-label="Основная навигация">
+    <ul>
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="Desktop_Vers.html">Услуги</a></li>
+      <li><a href="about.html">О нас</a></li>
+      <li><a href="contacts.html">Контакты</a></li>
+      <li><a href="payment.html">Оплата</a></li>
+    </ul>
+  </nav>
+</div>
+<main class='stage'><section class='board' aria-label='Каталог услуг'><div class='tools'><input id='serviceSearch' class='search-in' type='search' placeholder="Например: 'Замена масла', 'Полировка', 'Детейлинг'"><button class='btn light' id='clearSearch'>Сброс</button></div><div id='cards' class='grid'></div></section></main><div class='toast' id='toast'></div><div class='splash' aria-hidden='true'></div>
+<div class="cartbar" id="cartBar">
+  <span class="count" id="cartCount">0</span>
+  <span class="sum" id="cartSum">0 BYN</span>
+  <button class="go" id="cartGo">К оплате</button>
+  <button class="clear" id="cartClear" title="Очистить корзину">Очистить</button>
+</div>
+<script>
+function isAuthed(){ return !!localStorage.getItem('sessionUserEmail'); }
+function getUsers(){ return JSON.parse(localStorage.getItem('users')||'[]'); }
+function getSessionEmail(){ return localStorage.getItem('sessionUserEmail'); }
+function setSession(email){ localStorage.setItem('sessionUserEmail', email); }
+function logout(){ localStorage.removeItem('sessionUserEmail'); window.location.href='login.html'; }
+function mountAuthArea(){
+  const box = document.getElementById('authArea');
+  if(!box) return;
+  if(isAuthed()){
+    const name = (getUsers().find(u=>u.email===getSessionEmail())||{}).name || 'Профиль';
+    box.innerHTML = '<a class="btn light" href="profile.html">'+name+'</a> <button class="btn" id="logOutBtn">Выйти</button>';
+    const b = document.getElementById('logOutBtn'); if(b) b.addEventListener('click', logout);
+  }else{
+    box.innerHTML = '<a class="btn light" href="login.html">Войти</a> <a class="btn primary" href="register.html">Регистрация</a>';
+  }
+}
+document.addEventListener('DOMContentLoaded', mountAuthArea);
+
+const items = [
+  {id:'diag', title:'Диагностика', tag:'комплексная', price:35, img:''},
+  {id:'oil', title:'Замена масла', tag:'сервис 30 мин', price:25, img:''},
+  {id:'tires', title:'Шиномонтаж', tag:'балансировка', price:20, img:''},
+  {id:'polish', title:'Полировка кузова', tag:'глянец PRO', price:120, img:''},
+  {id:'wash', title:'Мойка', tag:'пена+воск', price:12, img:'https://images.unsplash.com/photo-1542362567-b07e54358753?w=1200&q=80'},
+  {id:'dry', title:'Химчистка', tag:'салон/потолок', price:90, img:''},
+  {id:'to', title:'ТО комплекс', tag:'плановое', price:70, img:''},
+  {id:'susp', title:'Ремонт подвески', tag:'диагностика+работы', price:85, img:''},
+  {id:'brakes', title:'Замена тормозов', tag:'колодки/диски', price:60, img:''},
+  {id:'align', title:'Сход-развал', tag:'3D стенд', price:45, img:''},
+  {id:'ac', title:'Заправка кондиционера', tag:'R134a / R1234yf', price:40, img:''},
+  {id:'ecu', title:'Электрика', tag:'диагностика ЭБУ', price:50, img:''},
+];
+
+const CART_KEY = 'cart';
+function loadCart(){ return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); }
+function saveCart(arr){ localStorage.setItem(CART_KEY, JSON.stringify(arr)); }
+function inCart(id){ return loadCart().some(x=>x.id===id); }
+function cartTotals(){
+  const c = loadCart();
+  const count = c.length;
+  const sum = c.reduce((a,b)=>a + (b.price||0), 0);
+  return {count, sum};
+}
+
+const cards = document.getElementById('cards');
+function cardTemplate(it){
+  const added = inCart(it.id);
+  return `<article class="card" data-id="${it.id}" data-title="${it.title.toLowerCase()}" data-tag="${it.tag.toLowerCase()}">
+    <img class="thumb" src="${it.img}" alt="${it.title}">
+    <div class="card-body">
+      <div class="title">${it.title}</div>
+      <div class="meta"><span>${it.tag}</span><span class="price">${it.price} BYN</span></div>
+      <div class="cta">
+        <button class="ghost" data-action="more">Подробнее</button>
+        <button class="primary" data-action="toggle" data-name="${it.title}">${added?'Убрать из корзины':'В корзину'}</button>
+      </div>
+    </div>
+  </article>`;
+}
+cards.innerHTML = items.map(cardTemplate).join('');
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.display='block';
+  setTimeout(()=> t.style.display='none', 1400);
+}
+
+function updateCartBar(){
+  const bar = document.getElementById('cartBar');
+  const cnt = document.getElementById('cartCount');
+  const sum = document.getElementById('cartSum');
+  const {count, sum:total} = cartTotals();
+  cnt.textContent = count + (count===1 ? ' услуга' : (count>=2 && count<=4 ? ' услуги' : ' услуг'));
+  sum.textContent = total + ' BYN';
+  bar.style.display = count ? 'flex' : 'none';
+}
+updateCartBar();
+
+cards.addEventListener('click', (e)=>{
+  const a = e.target.closest('[data-action]');
+  if(!a) return;
+  const card = e.target.closest('.card');
+  const id = card?.dataset.id;
+  if(a.dataset.action==='toggle'){
+    const list = loadCart();
+    const idx = list.findIndex(x=>x.id===id);
+    if(idx>=0){ list.splice(idx,1); } 
+    else {
+      const item = items.find(x=>x.id===id);
+      list.push({id:item.id, title:item.title, price:item.price});
+    }
+    saveCart(list);
+    a.textContent = inCart(id) ? 'Убрать из корзины' : 'В корзину';
+    showToast(inCart(id) ? 'Добавлено в корзину' : 'Удалено из корзины');
+    updateCartBar();
+  }
+});
+
+document.getElementById('serviceSearch').addEventListener('input', applyFilter);
+document.getElementById('clearSearch').addEventListener('click', ()=>{ 
+  const q = document.getElementById('serviceSearch');
+  q.value=''; applyFilter();
+});
+function applyFilter(){
+  const needle = document.getElementById('serviceSearch').value.trim().toLowerCase();
+  cards.querySelectorAll('.card').forEach(c => {
+    const hit = c.dataset.title.includes(needle) || c.dataset.tag.includes(needle);
+    c.style.display = hit ? '' : 'none';
+  });
+}
+
+document.getElementById('cartGo').addEventListener('click', ()=>{
+  localStorage.setItem('checkoutFromCart', '1');
+  window.location.href = 'payment.html';
+});
+document.getElementById('cartClear').addEventListener('click', ()=>{
+  saveCart([]); updateCartBar(); showToast('Корзина очищена');
+  cards.querySelectorAll('[data-action="toggle"]').forEach(btn=> btn.textContent='В корзину');
+});
+</script>
+<div class="hybrid-switcher"><a href="#" data-switch="mobile">Мобильная версия</a></div>
+</body></html>

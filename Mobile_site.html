@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CLEAN MOTORS — Мобильная версия</title>
+
+  <style>
+    :root{
+      --bg:#091218; --ink:#0e1c26;
+      --accent:#f6b100; --accent-2:#ffd166;
+      --muted:#8ea2b3; --text:#eaf2f7;
+      --line:rgba(255,255,255,.10);
+      --ok:#29d07f; --wait:#ffd166;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:var(--bg); color:var(--text);
+      font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      display:flex; align-items:center; justify-content:center;
+    }
+    a{color:inherit; text-decoration:none}
+
+    .app{
+      width:min(430px,100%); min-height:92vh; position:relative; overflow:hidden;
+      border-radius:24px;
+      box-shadow:0 30px 80px rgba(0,0,0,.55), inset 0 -1px 0 rgba(255,255,255,.04);
+      background:#071018; display:flex; flex-direction:column;
+    }
+    .gold{
+      position:absolute; inset:auto 0 0 0; height:40vh; min-height:240px;
+      background:linear-gradient(180deg, rgba(255,203,0,0) 0%, rgba(255,203,0,.12) 14%, rgba(255,203,0,.35) 42%, rgba(246,177,0,.96) 100%);
+      z-index:0
+    }
+    .content{flex:1; padding:22px 16px calc(64px + 22px); position:relative; z-index:1; overflow:auto; scroll-behavior:smooth;}
+    .hidden{display:none !important;}
+
+    .h1{font-size:24px; font-weight:900; letter-spacing:.2px; margin:4px 0 10px}
+    .h2{font-size:18px; font-weight:800; margin:0 0 10px}
+    .muted{color:var(--muted); font-size:13px}
+    .badge{padding:4px 8px; border-radius:999px; font-size:11px; background:#1f2d39; border:1px solid var(--line)}
+    .badge.ok{background:#0b3; color:#021; font-weight:700}
+    .badge.wait{background:#333; color:#ffd166; font-weight:700}
+    .tag{font-size:11px; padding:4px 8px; border:1px solid var(--line); border-radius:999px; background:#162533; color:#cfe1ee}
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      border:1px solid var(--line); border-radius:16px; padding:16px;
+      box-shadow:0 10px 30px rgba(0,0,0,.35); backdrop-filter: blur(4px);
+    }
+
+    .field{display:grid; gap:6px; margin:10px 0}
+    .label{font-size:12px; color:var(--muted)}
+    .input, select, textarea{
+      background:var(--ink); border:1px solid var(--line); color:var(--text);
+      border-radius:12px; padding:12px 14px; outline:none;
+      transition:border-color .15s, box-shadow .15s; width:100%
+    }
+    .input::placeholder, textarea::placeholder{color:#7f93a2}
+    .input:focus, textarea:focus, select:focus{border-color:var(--accent-2); box-shadow:0 0 0 3px rgba(246,177,0,.18)}
+    .row{display:flex; gap:12px; align-items:center}
+    .row-between{display:flex; align-items:center; justify-content:space-between; gap:12px}
+    .btn{
+      border:0; border-radius:12px; padding:12px 14px; font-weight:800; cursor:pointer;
+      background:#1a2a36; color:var(--text); flex:1; transition:filter .15s, transform .02s
+    }
+    .btn:active{transform:translateY(1px)}
+    .btn-primary{background:linear-gradient(180deg,var(--accent-2),var(--accent)); color:#1a1200}
+    .btn-ghost{background:#263744; color:#d9e3ea}
+    .btn-chip{padding:8px 10px; border-radius:999px; font-size:12px; background:#1f2d39; color:#dbe6ee; border:1px solid var(--line); cursor:pointer}
+
+    .hero{position:relative; margin:-8px 0 16px}
+    .hero .wrap{
+      position:relative; border-radius:18px; overflow:hidden;
+      background:radial-gradient(120% 120% at 80% 10%, rgba(255,255,255,.18), transparent 40%),
+                 linear-gradient(140deg,#0b141c 10%, #0d1f2a 40%, #f6b100 130%);
+    }
+    .hero .img{
+      height:170px;
+      background:linear-gradient(120deg, rgba(0,0,0,.4), rgba(0,0,0,.2)),
+                 url('https://images.unsplash.com/photo-1515923162046-4fe58f0cd1f2?q=80&w=1600&auto=format&fit=crop') center/cover;
+      border-radius:24px; filter:saturate(1.05) contrast(1.05)
+    }
+    .hero .overlay{position:absolute; inset:0; display:grid; grid-template-columns:1fr; align-content:end; padding:16px}
+    .hero .title{font-size:22px; font-weight:900; text-shadow:0 8px 30px rgba(0,0,0,.55)}
+    .hero .sub{font-size:13px; color:#f7f9fc; opacity:.95}
+    .hero .cta{display:flex; gap:8px; margin-top:10px}
+    .pill{display:inline-flex; align-items:center; gap:6px; padding:8px 12px; border-radius:999px; background:rgba(0,0,0,.45); border:1px solid rgba(255,255,255,.15); font-size:12px}
+
+    .rating{display:flex; align-items:center; gap:6px}
+    .rating svg{width:18px;height:18px;fill:var(--accent)}
+
+    .features{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:14px 0}
+    .feature{background:#0f1c26; border:1px solid var(--line); border-radius:14px; padding:12px}
+    .feature .big{font-size:18px; font-weight:900}
+    .steps{display:grid; gap:10px; margin:10px 0}
+    .step{display:flex; gap:10px; align-items:flex-start}
+    .step .num{min-width:28px; height:28px; display:grid; place-items:center; border-radius:999px; background:linear-gradient(180deg,var(--accent-2),var(--accent)); color:#1a1200; font-weight:900}
+
+    .filters{position:sticky; top:0; background:linear-gradient(180deg,#0b1620, #0b1620e6); backdrop-filter: blur(6px); padding:8px 12px; border:1px solid var(--line); border-radius:12px; margin-bottom:12px; z-index:2}
+    .search{display:flex; gap:8px}
+    .search input{flex:1}
+    .cats{display:flex; gap:8px; margin-top:8px; overflow:auto; padding-bottom:2px}
+    .cat{white-space:nowrap}
+    .cat.active{background:linear-gradient(180deg,var(--accent-2),var(--accent)); color:#1a1200; border-color:transparent}
+
+    .services{display:grid; gap:10px}
+    .serv{
+      display:grid; grid-template-columns:56px 1fr auto; gap:10px; align-items:center;
+      padding:12px; border-radius:14px; border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02))
+    }
+    .serv .ico{width:56px;height:56px;border-radius:14px;background:#0e1a23;display:grid;place-items:center;border:1px solid var(--line)}
+    .serv .name{font-weight:800}
+    .serv .meta{font-size:12px;color:var(--muted)}
+    .serv .price{font-weight:900}
+    .serv .actions{display:grid; gap:6px}
+    .serv button{padding:8px 10px}
+
+    .sticky-book{position:sticky; bottom:76px; display:none; z-index:5}
+    .sticky-book .inner{
+      display:flex; gap:10px; padding:10px; background:#0d1b26; border:1px solid var(--line);
+      border-radius:16px; align-items:center; box-shadow:0 16px 40px rgba(0,0,0,.5)
+    }
+    .sticky-book .sum{font-weight:900}
+
+    .tabbar{
+      position:sticky; bottom:0; left:0; right:0; height:64px;
+      background:rgba(8,14,18,.94); border-top:1px solid var(--line);
+      display:flex; align-items:center; justify-content:space-around;
+      backdrop-filter: blur(6px); z-index:5
+    }
+    .tab{display:flex; flex-direction:column; align-items:center; gap:4px; font-size:11px; color:#c9d6de}
+    .tab svg{width:22px; height:22px; fill:#c9d6de}
+    .tab.active svg{fill:var(--accent)}
+    .tab.active{color:#0b0b0b; font-weight:800}
+    @supports (env(safe-area-inset-bottom)){ .tabbar{ padding-bottom: env(safe-area-inset-bottom);} }
+
+
+    .slider{position:relative; overflow:hidden; border-radius:18px; margin-bottom:16px}
+    .slides{display:flex; transition:transform .6s ease}
+    .slide{min-width:100%; height:180px; background-size:cover; background-position:center}
+    .slider-nav{position:absolute; bottom:10px; left:50%; transform:translateX(-50%); display:flex; gap:6px}
+    .dot{width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,.4); cursor:pointer; transition:background .3s}
+    .dot.active{background:var(--accent-2)}
+  </style>
+<script src="hybrid.js" defer></script>
+<style>
+/* Hybrid switcher bar (optional) */
+.hybrid-switcher{position:fixed;z-index:9999;right:12px;bottom:12px;background:rgba(11,23,31,.85);backdrop-filter:saturate(140%) blur(6px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px 10px;display:flex;gap:8px;align-items:center}
+.hybrid-switcher a{font:600 12px/1 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#ffd166;text-decoration:none;padding:6px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.1)}
+.hybrid-switcher a:hover{background:rgba(255,255,255,.06)}
+@media print { .hybrid-switcher{display:none} }
+</style>
+</head>
+
+<body>
+<div class="app" id="app">
+  <div class="gold" aria-hidden="true"></div>
+
+  <main class="content">
+
+    <section class="screen" id="home">
+
+      <div class="hero">
+        <div class="wrap img"></div>
+        <div class="overlay">
+          <div class="pill rating">
+            <svg viewBox="0 0 24 24"><path d="M12 17.3 6.9 20l.97-5.64-4.1-4 5.67-.83L12 4l2.54 5.53 5.67.83-4.1 4L17.1 20 12 17.3z"/></svg>
+            4.9 • 1200+ отзывов
+          </div>
+          <div class="title">Премиальный уход за авто</div>
+          <div class="sub">Детейлинг • ТО • Диагностика. Онлайн-запись за 30 секунд.</div>
+          <div class="cta">
+            <button class="btn btn-primary" data-go="services">Выбрать услугу</button>
+            <button class="btn btn-ghost" data-go="contact">Задать вопрос</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="slider" aria-label="Галерея работ">
+        <div class="slides" id="slides">
+          <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1000&auto=format&fit=crop');"></div>
+          <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?q=80&w=1000&auto=format&fit=crop');"></div>
+          <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000&auto=format&fit=crop');"></div>
+        </div>
+        <div class="slider-nav" id="dots" aria-label="Навигация по слайдам"></div>
+      </div>
+
+      <div class="features">
+        <div class="feature">
+          <div class="big">24/7</div>
+          <div class="muted">Запись и поддержка</div>
+        </div>
+        <div class="feature">
+          <div class="big">Гарантия</div>
+          <div class="muted">на все работы</div>
+        </div>
+        <div class="feature">
+          <div class="big">Оригинал</div>
+          <div class="muted">материалы и химия</div>
+        </div>
+        <div class="feature">
+          <div class="big">Прозрачно</div>
+          <div class="muted">честные цены</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="h2">Как это работает</div>
+        <div class="steps">
+          <div class="step"><div class="num">1</div><div><b>Выберите</b> услугу или пакет</div></div>
+          <div class="step"><div class="num">2</div><div><b>Запишитесь</b> онлайн на удобное время</div></div>
+          <div class="step"><div class="num">3</div><div><b>Оплатите</b> безопасно и получите чек</div></div>
+        </div>
+        <div class="row"><button class="btn btn-primary" data-go="services">Начать</button></div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <div class="h2">Популярные пакеты</div>
+        <div class="row" style="overflow:auto; gap:10px">
+          <div class="feature" style="min-width:46%;"><b>ТО-мини</b><div class="muted">масло + фильтр</div><div style="margin-top:6px" class="tag">60 BYN</div></div>
+          <div class="feature" style="min-width:46%;"><b>Диагностика</b><div class="muted">комплексная</div><div style="margin-top:6px" class="tag">110 BYN</div></div>
+          <div class="feature" style="min-width:46%;"><b>Детейлинг Start</b><div class="muted">салон</div><div style="margin-top:6px" class="tag">120 BYN</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen hidden" id="services">
+      <div class="h1">Выберите услуги</div>
+
+      <div class="filters">
+        <div class="search">
+          <input class="input" id="q" placeholder="Поиск: масло, полировка, диагностика..." />
+          <button class="btn" id="toggleView" style="flex:0 0 auto">Список</button>
+        </div>
+        <div class="cats" id="cats">
+          <button class="btn-chip cat active" data-cat="all">Все</button>
+          <button class="btn-chip cat" data-cat="ТО">ТО</button>
+          <button class="btn-chip cat" data-cat="Диагностика">Диагностика</button>
+          <button class="btn-chip cat" data-cat="Детейлинг">Детейлинг</button>
+          <button class="btn-chip cat" data-cat="Пакеты">Пакеты</button>
+        </div>
+      </div>
+
+      <div class="services" id="servicesList"></div>
+
+      <div class="sticky-book" id="bookBar">
+        <div class="inner">
+          <div style="flex:1">
+            <div class="muted" id="bookCount">0 выбрано</div>
+            <div class="sum" id="bookSum">0 BYN</div>
+          </div>
+          <button class="btn btn-primary" id="goPay" data-go="payment" style="flex:0 0 auto">Записаться</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen hidden" id="auth">
+      <div class="h1">Войдите в аккаунт</div>
+      <form class="card" id="loginForm" autocomplete="on">
+        <div class="field"><label class="label">Почта</label><input class="input" type="email" name="email" placeholder="you@example.com" required></div>
+        <div class="field"><label class="label">Пароль</label><input class="input" type="password" name="password" placeholder="••••••••" required></div>
+        <div class="row"><button class="btn btn-primary" type="submit">Войти</button><button class="btn btn-ghost" type="reset">Очистить</button></div>
+      </form>
+    </section>
+
+    <section class="screen hidden" id="contact">
+      <div class="h1">Обратная связь</div>
+      <form class="card" id="fbForm">
+        <div class="field"><span class="label">Ваше имя</span><input class="input" name="fname" placeholder="Как к вам обращаться?" required></div>
+        <div class="field"><span class="label">Email</span><input class="input" type="email" name="fmail" placeholder="you@example.com" required></div>
+        <div class="field"><span class="label">Телефон</span><input class="input" type="tel" name="fphone" placeholder="+375 (__) ___-__-__"></div>
+        <div class="field"><span class="label">Сообщение</span><textarea class="input" rows="4" name="fmsg" placeholder="Кратко опишите вопрос" required></textarea></div>
+        <div class="row"><button class="btn btn-primary" type="submit">Отправить</button><button class="btn btn-ghost" type="reset">Очистить</button></div>
+      </form>
+    </section>
+
+    <section class="screen hidden" id="payment">
+      <div class="h1">Оплата услуги</div>
+      <form class="card" id="payForm">
+        <div class="field"><span class="label">Выбранные услуги</span><div id="picked" class="muted">Нет</div></div>
+        <div class="field"><span class="label">Имя на карте</span><input class="input" placeholder="IVAN IVANOV" required></div>
+        <div class="row">
+          <div class="field" style="flex:2"><span class="label">Номер карты</span>
+            <div class="row" style="gap:8px">
+              <input class="input" inputmode="numeric" pattern="\\d{4}" placeholder="0000" maxlength="4" required>
+              <input class="input" inputmode="numeric" pattern="\\d{4}" placeholder="0000" maxlength="4" required>
+              <input class="input" inputmode="numeric" pattern="\\d{4}" placeholder="0000" maxlength="4" required>
+              <input class="input" inputmode="numeric" pattern="\\d{4}" placeholder="0000" maxlength="4" required>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field" style="flex:1"><span class="label">MM/YY</span><input class="input" inputmode="numeric" placeholder="12/28" required></div>
+          <div class="field" style="flex:1"><span class="label">CVV</span><input class="input" inputmode="numeric" maxlength="3" placeholder="123" required></div>
+        </div>
+        <div class="row"><button class="btn btn-primary" type="submit">Оплатить</button><button class="btn btn-ghost" type="reset">Очистить</button></div>
+        <div class="muted" style="margin-top:10px">Оплата имитирована для демонстрации.</div>
+      </form>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <a class="tab" href="#home" data-tab="home" aria-label="Домой">
+      <svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-8h3L12 3z"/></svg>
+      <span>Домой</span>
+    </a>
+    <a class="tab" href="#services" data-tab="services" aria-label="Услуги">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3V6Zm0 5h18v2H3v-2Zm0 5h10v2H3v-2Z"/></svg>
+      <span>Услуги</span>
+    </a>
+    <a class="tab" href="#auth" data-tab="auth" aria-label="Войти">
+      <svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-5 0-9 2.5-9 5v1h18v-1c0-2.5-4-5-9-5z"/></svg>
+      <span>Профиль</span>
+    </a>
+    <a class="tab" href="#contact" data-tab="contact" aria-label="Связь">
+      <svg viewBox="0 0 24 24"><path d="M21 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v3h18Zm0 2H3v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9ZM6 7h4v1H6V7Z"/></svg>
+      <span>Связь</span>
+    </a>
+  </nav>
+</div>
+
+
+<script>
+'use strict';
+
+(() => {
+  const screens = [...document.querySelectorAll('.screen')];
+  const tabs = [...document.querySelectorAll('.tab')];
+
+  function show(id){
+    screens.forEach(s => s.classList.toggle('hidden', s.id !== id));
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === id));
+  }
+
+  window.addEventListener('hashchange', () => show(location.hash.replace('#','') || 'home'));
+  document.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', e => {
+    location.hash = e.currentTarget.dataset.go;
+  }));
+  show(location.hash.replace('#','') || 'home');
+})();
+
+const SERVICES = [
+  {id:'oil',   name:'Замена масла и фильтра',         cat:'ТО',          price:60,  time:'45 мин', tags:['масло','фильтр']},
+  {id:'susp',  name:'Диагностика подвески',           cat:'Диагностика', price:70,  time:'50 мин', tags:['подвеска','осмотр']},
+  {id:'clean', name:'Химчистка салона',               cat:'Детейлинг',   price:120, time:'2 ч',    tags:['салон','чистка']},
+  {id:'polish',name:'Полировка кузова',               cat:'Детейлинг',   price:260, time:'5 ч',    tags:['кузов','блеск']},
+  {id:'ecu',   name:'Компьютерная диагностика',       cat:'Диагностика', price:50,  time:'30 мин', tags:['сканер','ошибки']},
+  {id:'pkg1',  name:'Пакет ТО-мини (масло+фильтр+осмотр)', cat:'Пакеты', price:95, time:'1 ч', tags:['пакет','масло']},
+];
+
+(() => {
+  const list = document.getElementById('servicesList');
+  const q = document.getElementById('q');
+  const cats = document.getElementById('cats');
+  const bookBar = document.getElementById('bookBar');
+  const bookCount = document.getElementById('bookCount');
+  const bookSum = document.getElementById('bookSum');
+  const pickedEl = document.getElementById('picked');
+  const goPayBtn = document.getElementById('goPay');
+
+  let currentCat = 'all';
+  let grid = true;
+  const picked = new Map();
+
+  function render(){
+    list.innerHTML = '';
+    const term = (q.value || '').toLowerCase();
+
+    const items = SERVICES.filter(x =>
+      (currentCat==='all' || x.cat===currentCat) &&
+      (x.name.toLowerCase().includes(term) || x.tags.some(t => t.includes(term)))
+    );
+
+    items.forEach(x => {
+      const el = document.createElement('div');
+      el.className = 'serv';
+      el.innerHTML = `
+        <div class="ico">🚗</div>
+        <div>
+          <div class="name">${x.name}</div>
+          <div class="meta">${x.cat} • ${x.time}</div>
+          <div style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap">
+            ${x.tags.map(t=>`<span class="tag">#${t}</span>`).join('')}
+          </div>
+        </div>
+        <div class="actions">
+          <div class="price">${x.price} BYN</div>
+          <button class="btn btn-primary" data-add="${x.id}">${picked.has(x.id)?'Убрать':'Добавить'}</button>
+        </div>
+      `;
+      list.appendChild(el);
+    });
+
+    list.style.gridTemplateColumns = grid ? '1fr' : '1fr';
+
+    const count = picked.size;
+    const sum = [...picked.values()].reduce((a,b)=>a+b,0);
+    bookBar.style.display = count ? 'block' : 'none';
+    bookCount.textContent = count + (count===1?' услуга':' услуги');
+    bookSum.textContent = sum + ' BYN';
+  }
+
+  q.addEventListener('input', render);
+  cats.addEventListener('click', e => {
+    const btn = e.target.closest('.cat'); if(!btn) return;
+    document.querySelectorAll('.cat').forEach(c=>c.classList.remove('active'));
+    btn.classList.add('active');
+    currentCat = btn.dataset.cat;
+    render();
+  });
+  list.addEventListener('click', e => {
+    const b = e.target.closest('[data-add]'); if(!b) return;
+    const id = b.dataset.add;
+    const item = SERVICES.find(x=>x.id===id);
+    if(picked.has(id)) picked.delete(id); else picked.set(id, item.price);
+    render();
+  });
+  document.getElementById('toggleView').addEventListener('click', () => { grid = !grid; render(); });
+  goPayBtn.addEventListener('click', () => {
+    const names = [...picked.keys()].map(id => SERVICES.find(x=>x.id===id).name);
+    pickedEl.textContent = names.length ? `${names.join(', ')} • Итого: ${[...picked.values()].reduce((a,b)=>a+b,0)} BYN` : 'Нет';
+  });
+
+  render();
+})();
+
+(() => {
+  document.getElementById('loginForm')?.addEventListener('submit', e => {
+    e.preventDefault();
+    alert('Вход (демо).');
+    location.hash = 'home';
+  });
+  document.getElementById('fbForm')?.addEventListener('submit', e => {
+    e.preventDefault();
+    alert('Сообщение отправлено!');
+    e.target.reset();
+  });
+  document.getElementById('payForm')?.addEventListener('submit', e => {
+    e.preventDefault();
+    alert('Оплата прошла успешно (демо). Спасибо!');
+    location.hash = 'home';
+  });
+})();
+
+(() => {
+  const slides = document.getElementById('slides');
+  const dotsContainer = document.getElementById('dots');
+  const total = slides.children.length;
+  let index = 0;
+  let timer;
+
+  for (let i = 0; i < total; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i===0 ? ' active' : '');
+    dot.addEventListener('click', () => goToSlide(i, true));
+    dotsContainer.appendChild(dot);
+  }
+
+  function goToSlide(i, resetTimer=false){
+    index = (i + total) % total;
+    slides.style.transform = `translateX(-${index * 100}%)`;
+    dotsContainer.querySelectorAll('.dot').forEach((d,j)=>d.classList.toggle('active', j===index));
+    if(resetTimer) restart();
+  }
+
+  function next(){ goToSlide(index+1); }
+
+  function restart(){
+    clearInterval(timer);
+    timer = setInterval(next, 5000);
+  }
+
+
+  let startX=0;
+  slides.addEventListener('touchstart',e=>startX=e.touches[0].clientX,{passive:true});
+  slides.addEventListener('touchend',e=>{
+    const diff = e.changedTouches[0].clientX - startX;
+    if(Math.abs(diff)>50) goToSlide(index + (diff<0?1:-1), true);
+  });
+
+  restart();
+})();
+</script>
+<div class="hybrid-switcher"><a href="#" data-switch="desktop">Версия для ПК</a></div>
+</body>
+</html>

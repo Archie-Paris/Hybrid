@@ -1,0 +1,318 @@
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Оплата — Service Catalog</title>
+<style>
+
+
+
+:root{
+  --bg:#091218; --panel:#0b171f; --panel-2:#0e1c26;
+  --accent:#f6b100; --accent-2:#ffd166;
+  --ink:#eaf2f7; --muted:#8ea2b3; --line:rgba(255,255,255,.08);
+  --tile:#ffffff; --text:#0f1720;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0; font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial; background:var(--bg); color:var(--ink);}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline}
+
+.top{max-width:1100px; margin:18px auto 10px; padding:0 18px; display:flex; align-items:center; gap:14px;}
+.logo{display:inline-flex; align-items:center; gap:8px; font-weight:900; background:var(--accent); color:#14110a; padding:10px 14px; border-radius:14px 14px 14px 4px; box-shadow:0 2px 0 rgba(0,0,0,.25);}
+.search{margin-left:auto; display:flex; align-items:center; gap:10px; background:#f3f7fb; border:1px solid #d4dde6; border-radius:999px; padding:10px 14px; width:min(520px, 70%); color:#223142; box-shadow:0 4px 16px rgba(0,0,0,.08) inset;}
+.search input{flex:1; border:0; outline:0; background:transparent; color:#1f2b36; padding:4px 2px;}
+
+.btn{border:1px solid #2b3945; background:linear-gradient(180deg,#18242e,#0f1b25); color:#fff; padding:12px 18px; border-radius:14px; font-weight:800; cursor:pointer; box-shadow:0 2px 0 rgba(0,0,0,.35);}
+.btn.primary{background:linear-gradient(180deg,var(--accent-2),var(--accent)); color:#14110a; border-color:#3a2a00}
+.btn:disabled{opacity:.6; cursor:not-allowed}
+
+.nav-wrap{max-width:1100px; margin:10px auto 0; padding:0 18px;}
+.nav{background:var(--accent); border-radius:12px; box-shadow:0 6px 22px rgba(0,0,0,.25);}
+.nav ul{margin:0; padding:10px 16px; display:flex; gap:28px; list-style:none; align-items:center; justify-content:center; flex-wrap:wrap;}
+.nav a{color:#0b0b0b; text-decoration:none; font-weight:800}
+.nav a:hover{text-decoration:underline}
+
+.stage{max-width:1100px; margin:18px auto 60px; padding:0 18px;}
+.pay{background:#e8bf83; color:#0f1720; border-radius:24px; padding:28px; border:2px solid rgba(0,0,0,.12); box-shadow:0 20px 60px rgba(0,0,0,.4);}
+.pay h1{margin:0 0 8px}
+  .pay .grid{
+  display:grid;
+  grid-template-columns: 1fr minmax(300px, 360px);
+  gap: 24px;
+  align-items: start;
+}
+.pay .panel{
+  background:#fff; color:#0f1720; border:1px solid #e5e7eb; border-radius:22px; padding:22px;
+  box-shadow:0 10px 30px rgba(17,24,39,.08);
+}
+
+.form{display:grid; gap:14px}
+.field{display:grid; gap:8px}
+.field label{font-weight:700; font-size:14px}
+.hint{color:#6b7280; font-size:12px}
+
+.input{
+  display:flex; align-items:center; gap:10px;
+  border:1px solid #e5e7eb; border-radius:14px; padding:12px 14px; background:#fafafa;
+}
+.input:focus-within{border-color:#ffd166; box-shadow:0 0 0 4px rgba(255,209,102,.35)}
+.input input{border:0; outline:0; background:transparent; font-size:16px; flex:1; color:#0f1720}
+
+.segmented{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:8px; background:#fafafa; border:1px solid #e5e7eb; border-radius:14px; padding:6px;
+}
+.segmented input{display:none}
+.segmented label{
+  display:block; text-align:center; padding:10px 12px; border-radius:10px; font-weight:700; cursor:pointer; user-select:none;
+  color:#374151;
+}
+.segmented input:checked + label{background:#0f1720; color:#fff}
+.segmented label span{opacity:.75; font-weight:600}
+
+.brandline{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.brand{height:22px; padding:6px 10px; border:1px solid #e5e7eb; border-radius:999px; background:#fff; font-size:12px; font-weight:700}
+
+.cardnum{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
+.cardnum .input input{text-align:center; letter-spacing:1px}
+.exp-cvc{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+.checkbox{display:flex; gap:10px; align-items:flex-start; font-size:14px}
+
+.panel.side{
+  width: 100%;
+  max-width: 360px;
+  justify-self: end;
+}
+.side{align-self:start; position:sticky; top:16px;}
+.side h3{margin:0 0 8px}
+.side ol{padding-left:18px; margin:8px 0 0}
+.side li{margin:6px 0}
+.side .note{margin-top:12px; font-size:14px; color:#374151}
+
+.result{display:none; margin-top:12px; padding:12px; border-radius:12px; background:#0b171f; color:#eaf2f7; border:1px solid var(--line)}
+
+@media (max-width: 880px){
+  .pay .grid{grid-template-columns:1fr; gap:16px}
+}
+@media (max-width:560px){
+  .cardnum{grid-template-columns:repeat(4,minmax(64px,1fr));}
+}
+</style>
+<script src="hybrid.js" defer></script>
+<style>
+/* Hybrid switcher bar (optional) */
+.hybrid-switcher{position:fixed;z-index:9999;right:12px;bottom:12px;background:rgba(11,23,31,.85);backdrop-filter:saturate(140%) blur(6px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px 10px;display:flex;gap:8px;align-items:center}
+.hybrid-switcher a{font:600 12px/1 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#ffd166;text-decoration:none;padding:6px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.1)}
+.hybrid-switcher a:hover{background:rgba(255,255,255,.06)}
+@media print { .hybrid-switcher{display:none} }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html">Service Catalog</a>
+  <label class="search" aria-label="Поиск по сайту">
+    🔎 <input type="search" placeholder="Найти услугу…">
+  </label>
+  <div id="authArea"></div>
+</header>
+<div class="nav-wrap">
+  <nav class="nav" aria-label="Основная навигация">
+    <ul>
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="cost.html">Услуги</a></li>
+      <li><a href="about.html">О нас</a></li>
+      <li><a href="contacts.html">Контакты</a></li>
+      <li><a href="payment.html">Оплата</a></li>
+    </ul>
+  </nav>
+</div>
+
+<main class="stage">
+  <section class="pay">
+    <h1>Оплата заказа</h1>
+    <p class="hint">Демонстрационная форма — ничего никуда не отправляется, оплата имитируется локально.</p>
+
+    <div class="grid">
+      <form id="payForm" class="panel">
+        <div class="form">
+
+          <div class="field">
+            <label for="p_email">Email для чека</label>
+            <div class="input">
+              <input id="p_email" type="email" placeholder="you@example.com" required>
+            </div>
+          </div>
+
+          <div class="field" id="pickedWrap" style="display:none">
+            <label>Выбранные услуги</label>
+            <div class="input"><div id="pickedList" style="padding:6px 0"></div></div>
+            <div class="hint">Список сформирован из корзины на странице «Услуги».</div>
+          </div>
+
+
+          <div class="field">
+            <label for="p_amount">Сумма (BYN)</label>
+            <div class="input">
+              <input id="p_amount" type="number" inputmode="numeric" min="1" step="1" placeholder="Например, 120" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Способ оплаты</label>
+            <div class="segmented">
+              <input type="radio" id="m-card"   name="method" value="card" checked><label for="m-card">Карта</label>
+              <input type="radio" id="m-apple"  name="method" value="apple"><label for="m-apple">Apple/Google Pay</label>
+              <input type="radio" id="m-inv"    name="method" value="invoice"><label for="m-inv">По счёту</label>
+            </div>
+            <div class="brandline" aria-hidden="true">
+              <span class="brand">VISA</span><span class="brand">Mastercard</span><span class="brand">BELKART</span>
+            </div>
+          </div>
+
+          <div id="cardFields">
+            <div class="field">
+              <label>Номер карты</label>
+              <div class="cardnum">
+                <div class="input"><input class="cn" maxlength="4" inputmode="numeric" placeholder="0000" required></div>
+                <div class="input"><input class="cn" maxlength="4" inputmode="numeric" placeholder="0000" required></div>
+                <div class="input"><input class="cn" maxlength="4" inputmode="numeric" placeholder="0000" required></div>
+                <div class="input"><input class="cn" maxlength="4" inputmode="numeric" placeholder="0000" required></div>
+              </div>
+            </div>
+
+            <div class="exp-cvc">
+              <div class="field">
+                <label>Месяц</label>
+                <div class="input"><input id="exp_mm" maxlength="2" inputmode="numeric" placeholder="MM" required></div>
+              </div>
+              <div class="field">
+                <label>Год</label>
+                <div class="input"><input id="exp_yy" maxlength="2" inputmode="numeric" placeholder="YY" required></div>
+              </div>
+              <div class="field">
+                <label>CVC</label>
+                <div class="input"><input id="card_cvc" maxlength="3" inputmode="numeric" placeholder="123" required></div>
+              </div>
+            </div>
+          </div>
+
+          <label class="checkbox">
+            <input id="agree" type="checkbox" required>
+            <span>Согласен с <a href="#">условиями оплаты</a></span>
+          </label>
+
+          <button class="btn primary" id="payBtn" type="submit">Оплатить</button>
+          <div class="result" id="payResult"></div>
+        </div>
+      </form>
+
+    
+    </div>
+  </section>
+</main>
+<script>
+function isAuthed(){ return !!localStorage.getItem('sessionUserEmail'); }
+function getUsers(){ return JSON.parse(localStorage.getItem('users')||'[]'); }
+function getSessionEmail(){ return localStorage.getItem('sessionUserEmail'); }
+function logout(){ localStorage.removeItem('sessionUserEmail'); window.location.href='login.html'; }
+(function mountAuth(){
+  const box = document.getElementById('authArea'); if(!box) return;
+  if(isAuthed()){
+    const name = (getUsers().find(u=>u.email===getSessionEmail())||{}).name || 'Профиль';
+    box.innerHTML = '<a class="btn" style="background:#fff;color:#0b0b0b;border:1px solid #d4dde6" href="profile.html">'+name+'</a> '+
+                    '<button class="btn" id="logOutBtn">Выйти</button>';
+    const b = document.getElementById('logOutBtn'); if(b) b.addEventListener('click', logout);
+  }else{
+    box.innerHTML = '<a class="btn" style="background:#fff;color:#0b0b0b;border:1px solid #d4dde6" href="login.html">Войти</a> '+
+                    '<a class="btn primary" href="register.html">Регистрация</a>';
+  }
+})();
+
+const CART_KEY='cart';
+function loadCart(){ return JSON.parse(localStorage.getItem(CART_KEY)||'[]'); }
+function clearCart(){ localStorage.setItem(CART_KEY,'[]'); }
+
+(function(){
+  const uemail = localStorage.getItem('sessionUserEmail');
+  if(uemail) document.getElementById('p_email').value = uemail;
+
+  const cart = loadCart();
+  const pickedWrap = document.getElementById('pickedWrap');
+  const pickedList = document.getElementById('pickedList');
+  const amountInput = document.getElementById('p_amount');
+
+  if(cart.length){
+    pickedWrap.style.display = 'block';
+    pickedList.innerHTML = cart.map(x => `• ${x.title} — ${x.price} BYN`).join('<br>');
+    const sum = cart.reduce((a,b)=>a+(b.price||0),0);
+    amountInput.value = sum;
+    amountInput.readOnly = true;
+    amountInput.style.background = '#f3f4f6';
+    amountInput.title = 'Сумма из корзины';
+  }
+
+  const form = document.getElementById('payForm');
+  const res  = document.getElementById('payResult');
+  const btn  = document.getElementById('payBtn');
+  const methodWrap = form.querySelector('.segmented');
+  const cardFields = document.getElementById('cardFields');
+
+  function updateMethod(){
+    const method = (form.querySelector('input[name=method]:checked')||{}).value || 'card';
+    cardFields.hidden = method !== 'card';
+  }
+  methodWrap.addEventListener('change', updateMethod);
+  updateMethod();
+
+  const cn = Array.from(document.querySelectorAll('.cn'));
+  cn.forEach((inp, idx)=>{
+    inp.addEventListener('input', e=>{
+      e.target.value = (e.target.value||'').replace(/\D+/g,'').slice(0,4);
+      if(e.target.value.length===4 && idx<cn.length-1) cn[idx+1].focus();
+    });
+    inp.addEventListener('keydown', e=>{
+      if(e.key==='Backspace' && !e.target.value && idx>0){ cn[idx-1].focus(); }
+    });
+  });
+  const mm = document.getElementById('exp_mm');
+  const yy = document.getElementById('exp_yy');
+  [mm,yy].forEach((x,i)=>x.addEventListener('input',e=>{
+    e.target.value = (e.target.value||'').replace(/\D+/g,'').slice(0,2);
+    if(i===0 && e.target.value.length===2) yy.focus();
+  }));
+  const cvc = document.getElementById('card_cvc');
+  cvc.addEventListener('input', e=> e.target.value = (e.target.value||'').replace(/\D+/g,'').slice(0,3));
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    res.style.display='block';
+    res.textContent='Обрабатываем платёж…';
+    btn.disabled = true;
+
+    setTimeout(()=>{
+      const method = (form.querySelector('input[name=method]:checked')||{}).value || 'card';
+      const last4 = (method==='card') ? (cn[3]?.value || '') : '';
+      const payment = {
+        email: document.getElementById('p_email').value.trim(),
+        amount: parseFloat(amountInput.value),
+        method, at: Date.now(), last4, status: 'success'
+      };
+      const list = JSON.parse(localStorage.getItem('payments')||'[]'); list.push(payment);
+      localStorage.setItem('payments', JSON.stringify(list));
+
+      clearCart();
+
+      res.textContent = (method==='card')
+        ? `Платёж успешен! Списано ${payment.amount.toFixed(2)} BYN. Карта •••• ${payment.last4}. Квитанция отправлена на ${payment.email}.`
+        : `Платёж успешен! Списано ${payment.amount.toFixed(2)} BYN. Квитанция отправлена на ${payment.email}.`;
+
+      btn.disabled = false;
+    }, 1000);
+  });
+})();
+</script>
+
+<div class="hybrid-switcher"><a href="#" data-switch="mobile">Мобильная версия</a></div>
+</body>
+</html>

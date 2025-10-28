@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang='ru'>
+  <head>
+    <meta charset='utf-8'/>
+    <meta name='viewport' content='width=device-width, initial-scale=1'/>
+    <title>О нас — Service Catalog</title>
+    <style>
+
+
+
+
+:root{
+  --bg:#091218; --panel:#0b171f; --panel-2:#0e1c26;
+  --accent:#f6b100; --accent-2:#ffd166;
+  --ink:#eaf2f7; --muted:#8ea2b3; --line:rgba(255,255,255,.08);
+  --tile:#ffffff; --text:#0f1720;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0; font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial; background:var(--bg); color:var(--ink);}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline}
+
+.top{max-width:1100px; margin:18px auto 10px; padding:0 18px; display:flex; align-items:center; gap:14px;}
+.logo{display:inline-flex; align-items:center; gap:8px; font-weight:900; background:var(--accent); color:#14110a; padding:10px 14px; border-radius:14px 14px 14px 4px; box-shadow:0 2px 0 rgba(0,0,0,.25);}
+.search{margin-left:auto; display:flex; align-items:center; gap:10px; background:#f3f7fb; border:1px solid #d4dde6; border-radius:999px; padding:10px 14px; width:min(520px, 70%); color:#223142; box-shadow:0 4px 16px rgba(0,0,0,.08) inset;}
+.search input{flex:1; border:0; outline:0; background:transparent; color:#1f2b36; padding:4px 2px;}
+
+.btn{border:1px solid #2b3945; background:linear-gradient(180deg,#18242e,#0f1b25); color:#fff; padding:10px 16px; border-radius:999px; font-weight:800; cursor:pointer; box-shadow:0 2px 0 rgba(0,0,0,.35);}
+.btn.light{border:1px solid #d4dde6; background:#fff; color:#0b0b0b; box-shadow:0 2px 0 rgba(0,0,0,.08);}
+.btn.primary{background:linear-gradient(180deg,var(--accent-2),var(--accent)); color:#14110a; border-color:#3a2a00}
+
+.nav-wrap{max-width:1100px; margin:10px auto 0; padding:0 18px;}
+.nav{background:var(--accent); border-radius:12px; box-shadow:0 6px 22px rgba(0,0,0,.25);}
+.nav ul{margin:0; padding:10px 16px; display:flex; gap:28px; list-style:none; align-items:center; justify-content:center; flex-wrap:wrap;}
+.nav a{color:#0b0b0b; text-decoration:none; font-weight:800}
+.nav a:hover{text-decoration:underline}
+
+.stage{max-width:1100px; margin:18px auto 60px; padding:0 18px;}
+
+.card{
+  background:#141d26; 
+  color:#ffffff;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:18px;
+  padding:18px;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+.card h3{
+  margin:0 0 10px;
+  color:#ffd166;
+}
+.card p, .card li{ color:#f5f7fa; }
+
+
+.hero{background:#e8bf83; color:#0f1720; border-radius:24px; padding:28px; border:2px solid rgba(0,0,0,.12); box-shadow:0 20px 60px rgba(0,0,0,.4);}
+.hero h1{margin:0 0 10px}
+.kpi{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:16px}
+.kpi .k{background:#fff; border:1px solid #e5e7eb; color:#0f1720; border-radius:14px; padding:16px; font-weight:800; text-align:center}
+
+.features{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:18px}
+.stepper{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; counter-reset:st}
+.step{
+  background:#141d26;
+  color:#ffffff;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:18px;
+  padding:16px;
+  position:relative;
+}
+.step:before{
+  counter-increment:st;
+  content:counter(st);
+  position:absolute; top:-12px; left:-12px;
+  width:32px; height:32px; border-radius:50%;
+  display:grid; place-items:center;
+  background:#f6b100; color:#14110a; font-weight:900;
+}
+.testimonials{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:18px}
+.quote{background:#0b171f; border:1px solid var(--line); border-radius:18px; padding:16px; color:var(--ink)}
+
+.footer{max-width:1100px; margin:0 auto 24px; padding:0 18px; color:#8ea2b3; font-size:14px}
+.splash{position:fixed; left:0; right:0; bottom:0; height:140px; background:linear-gradient(180deg, rgba(246,177,0,0) 0%, rgba(246,177,0,.9) 100%); z-index:-1;}
+</style><script src="hybrid.js" defer></script>
+<style>
+/* Hybrid switcher bar (optional) */
+.hybrid-switcher{position:fixed;z-index:9999;right:12px;bottom:12px;background:rgba(11,23,31,.85);backdrop-filter:saturate(140%) blur(6px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px 10px;display:flex;gap:8px;align-items:center}
+.hybrid-switcher a{font:600 12px/1 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#ffd166;text-decoration:none;padding:6px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.1)}
+.hybrid-switcher a:hover{background:rgba(255,255,255,.06)}
+@media print { .hybrid-switcher{display:none} }
+</style>
+</head><body>
+<header class="top">
+  <a class="logo" href="index.html">Service Catalog</a>
+  <label class="search" aria-label="Поиск по сайту">
+    🔎 <input type="search" placeholder="Найти услугу…">
+  </label>
+  <div id="authArea"></div>
+</header>
+<div class="nav-wrap">
+  <nav class="nav" aria-label="Основная навигация">
+    <ul>
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="cost.html">Услуги</a></li>
+      <li><a href="about.html">О нас</a></li>
+      <li><a href="contacts.html">Контакты</a></li>
+      <li><a href="payment.html">Оплата</a></li>
+    </ul>
+  </nav>
+</div>
+<main class='stage'><section class='hero'><h1>О компании</h1><div class='features'><div class='card'><h3>Миссия</h3><p>Делать обслуживание авто удобным и честным: прозрачные цены, фото‑отчёты, реальные сроки.</p><h3>Ценности</h3><ul><li>Безопасность клиента и авто</li><li>Честность и открытость</li><li>Постоянное обучение команды</li></ul></div><div class='card'><h3>Почему выбирают нас</h3><ul><li>Опытные мастера и сертифицированный инструмент</li><li>Гарантия на работы и запчасти</li><li>Комната ожидания, кофе, Wi‑Fi</li><li>Онлайн‑запись и напоминания</li></ul></div><div class='card'><h3>Наши направления</h3><ul><li>Плановое ТО и диагностика</li><li>Подвеска, тормозная система, электрика</li><li>Детейлинг: мойка, полировка, химчистка</li><li>Шиномонтаж и сход‑развал</li></ul></div></div><h2 style='margin-top:22px'>Этапы развития</h2><div class='stepper'><div class='step'>2015 — открыли первый бокс</div><div class='step'>2018 — 3D стенд сход‑развала</div><div class='step'>2021 — запуск онлайн‑записи</div><div class='step'>2024 — расширение детейлинг‑зоны</div></div><h2 style='margin-top:22px'>Команда</h2><div class='features'><div class='card'><h3>Мастера</h3><p>Сертифицированы производителями масел, тормозных систем и полировальных составов. Регулярно повышают квалификацию.</p></div><div class='card'><h3>Администраторы</h3><p>Помогают согласовать смету, подобрать запчасти и держат в курсе статуса работ.</p></div><div class='card'><h3>Детейлеры</h3><p>Работают в чистой зоне, используют безопасные шампуни и двуэтапную полировку с защитой.</p></div></div><p style='margin-top:22px'>Следите за акциями и новостями в соцсетях, а лучше сразу <a href='Desktop_Vers.html'>запишитесь на услугу</a>.</p></section></main><div class='splash' aria-hidden='true'></div><script>
+function isAuthed(){ return !!localStorage.getItem('sessionUserEmail'); }
+function getUsers(){ return JSON.parse(localStorage.getItem('users')||'[]'); }
+function getSessionEmail(){ return localStorage.getItem('sessionUserEmail'); }
+function setSession(email){ localStorage.setItem('sessionUserEmail', email); }
+function logout(){ localStorage.removeItem('sessionUserEmail'); window.location.href='login.html'; }
+function mountAuthArea(){
+  const box = document.getElementById('authArea');
+  if(!box) return;
+  if(isAuthed()){
+    const name = (getUsers().find(u=>u.email===getSessionEmail())||{}).name || 'Профиль';
+    box.innerHTML = '<a class="btn light" href="profile.html">'+name+'</a> <button class="btn" id="logOutBtn">Выйти</button>';
+    const b = document.getElementById('logOutBtn'); if(b) b.addEventListener('click', logout);
+  }else{
+    box.innerHTML = '<a class="btn light" href="login.html">Войти</a> <a class="btn primary" href="register.html">Регистрация</a>';
+  }
+}
+document.addEventListener('DOMContentLoaded', mountAuthArea);
+</script><div class="hybrid-switcher"><a href="#" data-switch="mobile">Мобильная версия</a></div>
+</body></html>
